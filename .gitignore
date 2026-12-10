@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+
+# Next.js build & static export
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local caches, agent tooling & verification artifacts
+/.agent/
+/.agents/
+/.github/agents/
+/.github/skills/
+/.hallmark/
+/.impeccable/
+/.uizze/
+/skills-lock.json
+/AGENTS.md
+
+# OS
+.DS_Store
+
+#scripts
+/scripts

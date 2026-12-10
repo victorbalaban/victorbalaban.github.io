@@ -1,0 +1,55 @@
+# Victor Balaban
+
+> Senior Mobile & Full-Stack Engineer based in Brașov, Romania, building end-to-end products—from production mobile apps to local-first web tools and AI agent workflows.
+
+## Summary
+
+Victor Balaban is a Senior Software Engineer with experience building and scaling mobile and full-stack applications, from early-stage startups to mature product companies. He combines a foundation in enterprise software (Java) with modern full-stack development, bridging responsive frontends (Flutter, React, Next.js) with robust backends and microservices, taking ownership from system architecture and database design to deployment and scaling.
+
+- **Location:** Brașov, Romania
+
+## Experience
+
+- **Akiflow — Software Engineer, Mobile** *(Dec 2022 – Feb 2026)*
+  - Developed and maintained Akiflow's mobile application using Flutter.
+  - Built native iOS and Android integrations and custom platform widgets.
+  - Owned mobile releases, testing, and post-release maintenance while collaborating with product and design teams in a remote environment.
+- **Gopostly — Co-Founder & CTO** *(Mar 2022 – Mar 2024)*
+  - Co-founded the company and led technical direction.
+  - Designed and built the mobile application from scratch using Flutter.
+  - Defined system architecture and tech stack, database schema design, API creation/integration, and cloud architecture; implemented core features and managed releases.
+- **Elektrobit — Software Engineer** *(Sep 2017 – Mar 2022)*
+  - Progressed from Junior to Software Engineer.
+  - Built a strong foundation in Java, object-oriented programming, software engineering principles, and agile delivery.
+
+## Core Stack
+
+- **Mobile:** Flutter, Dart, Mobile Architecture, App Releases, Testing & QA, iOS (Swift), Android (Kotlin)
+- **Web & Local-First:** TypeScript, JavaScript, React, Next.js, WebAssembly, SQLite, OpenCV.js
+- **Backend, Cloud & DevOps:** Java, Node.js, Firebase, Google Cloud, Cloud Functions, CI/CD, Microservices
+- **AI Tooling:** AI agentic workflows and developer tooling (Claude Code, Cursor, Codex, Google Antigravity)
+
+## Open-Source Projects
+
+- **[Market Quarry](https://victorbalaban.com/market-quarry/)** ([GitHub](https://github.com/victorbalaban/market-quarry))
+  Local-first, zero-API-key e-commerce intelligence workbench combining a Next.js dashboard and local SQLite persistence (`market.db`) with agentic workflows running directly inside AI coding editors (Claude Code, Cursor, Codex, Google Antigravity). Features deterministic scraping pipelines across RO, EU, US, and DTC storefronts with regional VAT stripping, cached Frankfurter/ECB FX normalization (EUR/RON/USD), Voice-of-Customer mining, and explicit provenance tagging (verified raw scrapes vs. estimated models with formulas and confidence levels).
+- **[Visual Diff Detector](https://victorbalaban.com/visual-diff-detector/)** ([GitHub](https://github.com/victorbalaban/visual-diff-detector))
+  Zero-backend, privacy-preserving instant image comparison utility running OpenCV.js (4.8.0) via WebAssembly inside a dedicated Web Worker. Implements zero-copy `ArrayBuffer` transfers, explicit `try/finally` WASM heap deallocation (`cv.Mat`, `cv.MatVector`, contours), aspect-ratio-aware alignment, live threshold tuning, and four real-time visualization modes (Boxes, Heatmap, Mask, Split Slider).
+
+## Education
+
+- **MSc, Mobile & Internet Technologies in E-Business** — Universitatea Transilvania din Brașov *(2018 – 2020)*
+- **BSc, Medical Informatics (Erasmus)** — Hochschule Heilbronn, Germany *(2016 – 2017)*
+- **BSc, Applied Informatics (German Language)** — Universitatea Transilvania din Brașov *(2015 – 2018)*
+
+## Languages
+
+- **English:** Full Professional
+- **German:** C1 Full Professional
+- **Romanian:** Native
+
+## Profiles
+
+- Website: https://victorbalaban.com
+- LinkedIn: https://www.linkedin.com/in/victor-balaban/
+- GitHub: https://github.com/victorbalaban

@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+
+  /* Spacing & Layout */
+  --space-3xl: 96px;
+  --container: 1440px;
+  --gutter: 64px;
+
+  /* Typography */
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --text-md: 1rem;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --tracking-display: -0.03em;
+  --display-weight: 600;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+
+  /* Palette */
+  --color-paper: oklch(97% 0.006 55);
+  --color-ink: oklch(21% 0.012 38);
+  --color-ink-2: oklch(29% 0.013 40);
+  --color-muted: oklch(47% 0.013 45);
+  --color-accent: oklch(74% 0.125 30);
+  --color-focus: oklch(54% 0.17 30);
+
+  /* Poster Surfaces */
+  --color-poster-paper: oklch(96.5% 0.008 75 / 88%);
+  --color-poster-stone: oklch(92.5% 0.012 72 / 86%);
+  --color-poster-sand: oklch(88% 0.032 76 / 86%);
+  --color-poster-vermilion: oklch(60% 0.175 28 / 95%);
+  --color-cotton: oklch(98.8% 0.0045 80);
+  --color-board: oklch(22% 0.011 40);
+  --color-board-type: oklch(96.5% 0.006 70);
+  --tex-cotton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.16 0 0 0 0.024 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --deep: 7% 0.01 40;
+}

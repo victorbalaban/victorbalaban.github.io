@@ -1,0 +1,596 @@
+/* Hallmark · shape: Three Street Billboards · genre: editorial · theme: custom (sunlit sandstone, weathered timber & steel kiosk) · job: hire · built: the project · redesign: polish
+ * hero: Full-screen dual-scene stage · nav: none · footer: integrated in billboards · imagery: photorealistic 16:9 & 9:16 street kiosks · signature: three live HTML editorial posters mounted in a sunlit street kiosk
+ * axes: light/grotesk-sans/warm · posture: bold · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, mobile stacked bays need careful cqw sizing so all copy and buttons stay legible inside the 3-tier frame */
+@import "./tokens.css";
+@import "./base.css";
+
+.street-viewport {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-board);
+}
+
+.street-stage {
+  position: relative;
+  flex-shrink: 0;
+  user-select: text;
+}
+
+.street-stage--desktop {
+  width: max(100%, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.street-stage--mobile {
+  display: none;
+}
+
+.street-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.street-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Exact coordinate-locked poster bays inside 4K street-desktop (3840x2160) */
+.poster-bay {
+  position: absolute;
+  container-type: inline-size;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Subtle inner frame glass & daylight shadow */
+  box-shadow:
+    inset 0 2px 6px oklch(var(--deep) / 0.14),
+    inset 0 0 0 1px oklch(var(--deep) / 0.08);
+}
+
+.poster-bay--1 {
+  left: 21.57%;
+  top: 30.14%;
+  width: 16.10%;
+  height: 43.50%;
+  background-color: var(--color-poster-paper);
+  color: var(--color-ink);
+}
+
+.poster-bay--2 {
+  left: 42.15%;
+  top: 30.14%;
+  width: 16.10%;
+  height: 43.50%;
+  background-color: var(--color-poster-stone);
+  color: var(--color-ink);
+}
+
+.poster-bay--3 {
+  left: 62.75%;
+  top: 30.14%;
+  width: 16.10%;
+  height: 43.50%;
+  background-color: var(--color-poster-sand);
+  color: var(--color-ink);
+}
+
+/* Shared poster inner layout */
+.poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5cqw 5.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2cqw;
+  background-image: var(--tex-cotton);
+  overflow: hidden;
+}
+
+/* Poster 1: Identity & Manifesto (vermilion accent shapes) */
+.poster--identity::before {
+  content: "";
+  position: absolute;
+  top: -12cqw;
+  right: -14cqw;
+  width: 58cqw;
+  height: 48cqw;
+  border-radius: 56% 44% 62% 38% / 48% 54% 46% 52%;
+  background-color: var(--color-poster-vermilion);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.poster--identity::after {
+  content: "";
+  position: absolute;
+  bottom: -16cqw;
+  left: -10cqw;
+  width: 46cqw;
+  height: 34cqw;
+  border-radius: 42% 58% 48% 52% / 56% 44% 56% 44%;
+  background-color: var(--color-poster-vermilion);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.poster-header,
+.poster-body,
+.poster-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.poster-folio {
+  font-family: var(--font-body);
+  font-size: 5cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink-2);
+}
+
+.poster-title-hero {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17cqw;
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+  max-width: none;
+}
+
+.poster-role {
+  margin-top: 3.6cqw;
+  font-size: 7cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.poster-summary {
+  margin-top: 3.2cqw;
+  font-size: 5.8cqw;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--color-ink-2);
+}
+
+/* Poster 2: Experience & Core Stack */
+.poster--craft {
+  background-color: var(--color-poster-stone);
+  padding: 2.8cqw 3cqw 3.2cqw;
+}
+
+.poster-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 7.8cqw;
+  font-weight: 600;
+  line-height: 1.00;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  max-width: none;
+}
+
+.poster-section-list {
+  list-style: none;
+  margin: 3cqw 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6.0cqw;
+}
+
+.poster-section-item {
+  padding-top: 1cqw;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+}
+
+.poster-item-title {
+  display: block;
+  font-size: 5.8cqw;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--color-ink);
+}
+
+.poster-item-desc {
+  display: block;
+  margin-top: 0.4cqw;
+  font-size: 5.8cqw;
+  line-height: 1.2;
+  text-align: start;
+  hyphens: none;
+  color: var(--color-ink-2);
+}
+
+.stack-grid {
+  display: grid;
+  gap: 1.3cqw;
+  margin-top: 0.8cqw;
+  padding-top: 1.6cqw;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+
+.stack-row {
+  display: grid;
+  gap: 0.35cqw;
+}
+
+.stack-label {
+  font-size: 5.8cqw;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.stack-values {
+  font-family: var(--font-body);
+  font-size: 5.8cqw;
+  line-height: 1.26;
+  color: var(--color-ink-2);
+}
+
+/* Poster 3: Open-Source Builds & Profiles */
+.poster--work {
+  background-color: var(--color-poster-sand);
+  padding: 2.8cqw 3cqw 3.2cqw;
+  justify-content: flex-start;
+  gap: 3cqw;
+}
+
+.poster--work .stack-grid {
+  margin-top: 0;
+  padding-top: 1.4cqw;
+}
+
+.poster--work .poster-header {
+  margin: -2.8cqw -3cqw 0;
+  padding: 2.4cqw 3cqw 2.2cqw;
+  background-color: var(--color-board);
+}
+
+.poster--work .poster-folio {
+  color: var(--color-poster-sand);
+}
+
+.poster--work .poster-heading--inverse {
+  color: var(--color-board-type);
+  margin-top: 0;
+}
+
+.project-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2cqw;
+}
+
+.project-card-link {
+  display: block;
+  padding: 2.2cqw 2.6cqw;
+  border-radius: 2.4cqw;
+  background-color: var(--color-poster-paper);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+  text-decoration: none;
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.project-card-link:hover {
+  transform: translateY(-1px);
+  background-color: var(--color-cotton);
+}
+
+.project-card-link:active {
+  transform: translateY(1px);
+}
+
+.project-card-name {
+  display: block;
+  font-size: 5.8cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.project-card-url {
+  display: block;
+  margin-top: 0.5cqw;
+  font-family: var(--font-body);
+  font-size: 5.8cqw;
+  line-height: 1.25;
+  color: var(--color-ink-2);
+  overflow-wrap: break-word;
+}
+
+/* Shared Poster Action Buttons */
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3cqw;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  min-height: max(44px, 13.5cqw);
+  padding: 2.2cqw 5cqw;
+  border: 1px solid transparent;
+  border-radius: 2.8cqw;
+  font-family: var(--font-body);
+  font-size: 5.4cqw;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.btn svg {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  flex-shrink: 0;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--ink {
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+}
+
+.btn--ink:hover {
+  background-color: var(--color-ink);
+}
+
+.btn--quiet {
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--color-ink) 28%, transparent);
+  color: var(--color-ink);
+}
+
+.btn--quiet:hover {
+  background-color: color-mix(in oklab, var(--color-ink) 6%, transparent);
+}
+
+/* Mobile & Portrait (< 900px or portrait tablets): Vertical 3-tier street wall */
+@media (max-width: 899px),
+(orientation: portrait) {
+  .street-viewport {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .street-stage--desktop {
+    display: none;
+  }
+
+  .street-stage--mobile {
+    display: block;
+    width: 130%;
+    flex-shrink: 0;
+    aspect-ratio: 9 / 16;
+  }
+
+  .poster-bay--1 {
+    left: 27.64%;
+    top: 13.00%;
+    width: 44.40%;
+    height: 19.59%;
+  }
+
+  .poster-bay--2 {
+    left: 27.64%;
+    top: 37.49%;
+    width: 44.40%;
+    height: 19.60%;
+  }
+
+  .poster-bay--3 {
+    left: 27.60%;
+    top: 62.00%;
+    width: 44.48%;
+    height: 19.87%;
+  }
+
+  /* Compact horizontal-ish poster proportions on mobile stacked bays */
+  .poster {
+    padding: 2.6cqw 3.4cqw;
+    gap: 1cqw;
+  }
+
+  .poster-folio {
+    font-size: 3.4cqw;
+  }
+
+  .poster-title-hero {
+    font-size: 10cqw;
+  }
+
+  .poster-role {
+    margin-top: 1.1cqw;
+    font-size: 4.5cqw;
+  }
+
+  .poster-summary {
+    margin-top: 0.9cqw;
+    font-size: 4cqw;
+    line-height: 1.24;
+  }
+
+  .poster-heading {
+    font-size: 5.8cqw;
+  }
+
+  .poster-section-list {
+    margin-top: 1.4cqw;
+    gap: 1.5cqw;
+  }
+
+  .poster-section-item {
+    padding-top: 1.3cqw;
+  }
+
+  .poster-item-title {
+    font-size: 4cqw;
+  }
+
+  .poster-item-desc {
+    margin-top: 0.35cqw;
+    font-size: 4cqw;
+    line-height: 1.16;
+  }
+
+  .stack-grid {
+    margin-top: 0.7cqw;
+    padding-top: 0.8cqw;
+    gap: 0.5cqw;
+  }
+
+  .stack-label {
+    font-size: 4cqw;
+  }
+
+  .stack-values {
+    font-size: 4cqw;
+  }
+
+  .poster--work {
+    gap: 2cqw;
+  }
+
+  .poster--work .stack-grid {
+    margin-top: 1cqw;
+    padding-top: 1.4cqw;
+  }
+
+  .poster--work .poster-header {
+    margin: -2.6cqw -3.4cqw 0;
+    padding: 2.2cqw 3.4cqw 1.8cqw;
+  }
+
+  .project-cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2cqw;
+  }
+
+  .project-card-link {
+    padding: 2.2cqw 2.6cqw;
+    border-radius: 2cqw;
+    min-width: 0;
+  }
+
+  .project-card-name {
+    font-size: 4cqw;
+  }
+
+  .project-card-url {
+    font-size: 3.9cqw;
+    overflow-wrap: break-word;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 1.8cqw 4cqw;
+    border-radius: 2cqw;
+    font-size: 4.1cqw;
+    gap: 1.8cqw;
+  }
+
+  .btn svg {
+    width: 4.2cqw;
+    height: 4.2cqw;
+  }
+}
+
+/* Narrow phones (< 600px): zoom 9:16 stage so poster bays reach ~300px wide and body copy >= 12px */
+@media (max-width: 599px) {
+  .street-stage--mobile {
+    width: 160%;
+  }
+}
+
+/* Fallback routes (404 / error) */
+.route-fallback {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block: 48px;
+  background-color: var(--color-board);
+}
+
+.route-fallback-sheet {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 36px;
+  background-color: var(--color-poster-paper);
+  background-image: var(--tex-cotton);
+  color: var(--color-ink);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+  box-shadow: 0 18px 48px oklch(var(--deep) / 0.28);
+}
+
+.sheet-folio {
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.route-fallback-sheet h1 {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.route-fallback-sheet p {
+  color: var(--color-ink-2);
+  margin-bottom: 24px;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.route-fallback .btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+}
