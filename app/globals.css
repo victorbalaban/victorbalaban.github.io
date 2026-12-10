@@ -20,15 +20,8 @@
   position: relative;
   flex-shrink: 0;
   user-select: text;
-}
-
-.street-stage--desktop {
   width: max(100%, calc(100dvh * 16 / 9));
   aspect-ratio: 16 / 9;
-}
-
-.street-stage--mobile {
-  display: none;
 }
 
 .street-backdrop {
@@ -396,14 +389,8 @@
     justify-content: center;
   }
 
-  .street-stage--desktop {
-    display: none;
-  }
-
-  .street-stage--mobile {
-    display: block;
+  .street-stage {
     width: 130%;
-    flex-shrink: 0;
     aspect-ratio: 9 / 16;
   }
 
@@ -540,7 +527,7 @@
 
 /* Narrow phones (< 600px): zoom 9:16 stage so poster bays reach ~300px wide and body copy >= 12px */
 @media (max-width: 599px) {
-  .street-stage--mobile {
+  .street-stage {
     width: 160%;
   }
 }

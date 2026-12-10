@@ -75,10 +75,10 @@ function ProfileButtons() {
   );
 }
 
-function ThreeBillboards({ variant }: { variant: "desktop" | "mobile" }) {
-  const heroId = `hero-name-${variant}`;
-  const expId = `poster-experience-${variant}`;
-  const workId = `poster-work-${variant}`;
+function ThreeBillboards() {
+  const heroId = "hero-name";
+  const expId = "poster-experience";
+  const workId = "poster-work";
 
   return (
     <>
@@ -177,14 +177,25 @@ function ThreeBillboards({ variant }: { variant: "desktop" | "mobile" }) {
 export function DigitalBusinessCard() {
   return (
     <main id="main" className="street-viewport">
-      {/* Desktop & Landscape 16:9 photorealistic street stage */}
+      {/* Responsive street stage: 16:9 on desktop/landscape, 9:16 vertical on mobile/portrait */}
       <section
-        className="street-stage street-stage--desktop"
+        className="street-stage"
         aria-label="Victor Balaban street billboards"
       >
         <picture className="street-backdrop">
           <source
-            media="(min-width: 1440px)"
+            media="(max-width: 899px), (orientation: portrait)"
+            type="image/avif"
+            srcSet="/images/street-mobile-2k.avif 1440w, /images/street-mobile-4k.avif 2160w"
+            sizes="(max-width: 599px) 160vw, 130vw"
+          />
+          <source
+            media="(max-width: 899px), (orientation: portrait)"
+            type="image/jpeg"
+            srcSet="/images/street-mobile.jpg"
+          />
+          <source
+            media="(min-width: 1440px) and (orientation: landscape)"
             type="image/avif"
             srcSet="/images/street-desktop-4k.avif"
           />
@@ -202,30 +213,7 @@ export function DigitalBusinessCard() {
             fetchPriority="high"
           />
         </picture>
-        <ThreeBillboards variant="desktop" />
-      </section>
-
-      {/* Mobile & Portrait 9:16 vertical 3-tier street wall */}
-      <section
-        className="street-stage street-stage--mobile"
-        aria-label="Victor Balaban vertical street billboards"
-      >
-        <picture className="street-backdrop">
-          <source
-            type="image/avif"
-            srcSet="/images/street-mobile-2k.avif 1440w, /images/street-mobile-4k.avif 2160w"
-            sizes="130vw"
-          />
-          <img
-            src="/images/street-mobile.jpg"
-            alt="Sunlit sandstone street wall with a vertical three-tier timber and steel poster kiosk framed by ivy and potted plants"
-            className="street-backdrop-img"
-            width={2160}
-            height={3840}
-            fetchPriority="high"
-          />
-        </picture>
-        <ThreeBillboards variant="mobile" />
+        <ThreeBillboards />
       </section>
     </main>
   );
