@@ -8,7 +8,11 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://victorbalaban.com/sitemap.xml",
+    sitemap: [
+      "https://victorbalaban.com/sitemap.xml",
+      "https://victorbalaban.com/market-quarry/sitemap.xml",
+      "https://victorbalaban.com/visual-diff-detector/sitemap.xml",
+    ],
     host: "https://victorbalaban.com",
   };
 }
