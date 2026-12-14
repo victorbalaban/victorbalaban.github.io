@@ -272,11 +272,20 @@
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 2cqw;
 }
 
+.project-card-item--featured {
+  grid-column: 1 / -1;
+}
+
 .project-card-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  height: 100%;
   padding: 2.2cqw 2.6cqw;
   border-radius: 2.4cqw;
   background-color: var(--color-poster-paper);
@@ -296,22 +305,20 @@
   transform: translateY(1px);
 }
 
+.project-card-icon {
+  width: 7cqw;
+  height: 7cqw;
+  flex-shrink: 0;
+  border-radius: 1.4cqw;
+  object-fit: contain;
+}
+
 .project-card-name {
   display: block;
-  font-size: 5.8cqw;
+  font-size: 5.2cqw;
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-ink);
-}
-
-.project-card-url {
-  display: block;
-  margin-top: 0.5cqw;
-  font-family: var(--font-body);
-  font-size: 5.8cqw;
-  line-height: 1.25;
-  color: var(--color-ink-2);
-  overflow-wrap: break-word;
 }
 
 /* Shared Poster Action Buttons */
@@ -492,23 +499,30 @@
   }
 
   .project-cards {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2cqw;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4cqw;
+  }
+
+  .project-card-item--featured {
+    grid-column: auto;
   }
 
   .project-card-link {
-    padding: 2.2cqw 2.6cqw;
-    border-radius: 2cqw;
+    gap: 1.2cqw;
+    padding: 1.4cqw 1.6cqw;
+    border-radius: 1.8cqw;
     min-width: 0;
   }
 
-  .project-card-name {
-    font-size: 4cqw;
+  .project-card-icon {
+    width: 3.8cqw;
+    height: 3.8cqw;
+    border-radius: 0.8cqw;
   }
 
-  .project-card-url {
-    font-size: 3.9cqw;
-    overflow-wrap: break-word;
+  .project-card-name {
+    font-size: 3.4cqw;
+    line-height: 1.15;
   }
 
   .btn {

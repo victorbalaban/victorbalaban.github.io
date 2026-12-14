@@ -1,17 +1,29 @@
+import Image from "next/image";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 
-const PROJECTS = [
+const PROJECTS: readonly {
+  name: string;
+  href: string;
+  icon: string;
+  featured?: boolean;
+}[] = [
+  {
+    name: "Loftpost",
+    href: "https://victorbalaban.com/loftpost/",
+    icon: "/images/projects/loftpost.svg",
+    featured: true,
+  },
   {
     name: "Market Quarry",
-    urlLabel: "victorbalaban.com/market-quarry/",
     href: "https://victorbalaban.com/market-quarry/",
+    icon: "/images/projects/market-quarry.svg",
   },
   {
     name: "Visual Diff Detector",
-    urlLabel: "victorbalaban.com/visual-diff-detector/",
     href: "https://victorbalaban.com/visual-diff-detector/",
+    icon: "/images/projects/visual-diff-detector.svg",
   },
-] as const;
+];
 
 const EXPERIENCE = [
   {
@@ -145,12 +157,24 @@ function ThreeBillboards() {
             <nav aria-label="Open-source projects">
               <ul className="project-cards">
                 {PROJECTS.map((project) => (
-                  <li key={project.href}>
+                  <li
+                    key={project.href}
+                    className={
+                      project.featured
+                        ? "project-card-item--featured"
+                        : undefined
+                    }
+                  >
                     <a className="project-card-link" href={project.href}>
+                      <Image
+                        className="project-card-icon"
+                        src={project.icon}
+                        alt=""
+                        width={24}
+                        height={24}
+                        aria-hidden="true"
+                      />
                       <span className="project-card-name">{project.name}</span>
-                      <span className="project-card-url">
-                        {project.urlLabel}
-                      </span>
                     </a>
                   </li>
                 ))}

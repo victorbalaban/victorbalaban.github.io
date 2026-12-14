@@ -162,6 +162,16 @@ const personJsonLd = {
         "Zero-backend, privacy-preserving instant image comparison utility running OpenCV.js via WebAssembly in a dedicated Web Worker with zero-copy ArrayBuffer transfers, explicit WASM heap cleanup, aspect-ratio-aware alignment, live threshold tuning, and four visualization modes (Boxes, Heatmap, Mask, Split Slider).",
       author: { "@id": `${SITE_URL}/#person` },
     },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Loftpost",
+      url: `${SITE_URL}/loftpost/`,
+      codeRepository: "https://github.com/victorbalaban/loftpost",
+      programmingLanguage: ["Dart"],
+      runtimePlatform: "Flutter PWA",
+      description: "Open-source Flutter PWA project.",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
   ],
 };
 
